@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Bini Gweh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'Quicksand',sans-serif;
+  color:#f8ded9;
+  background:
+    radial-gradient(circle at 50% 40%,#702438,transparent 60%),
+    linear-gradient(135deg,#350b19,#19050d);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.page {
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:35px 20px;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:fade .6s ease;
+}
+
+.page.active {display:flex;}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(15px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+/* POSTCARD */
+
+.postcard {
+  width:min(90vw,760px);
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg,#f5dfce,#d9b5a5);
+  color:#783547;
+  border:9px solid #d5b09c;
+  outline:1px dashed #9e6d69;
+  outline-offset:-17px;
+  box-shadow:0 20px 60px #0008;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.postcard:hover {
+  transform:scale(1.02) rotate(-1deg);
+}
+
+.postcard h1 {
+  font-family:'Caveat',cursive;
+  font-size:clamp(38px,7vw,75px);
+  line-height:1;
+}
+
+.postcard p {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(10px,1.6vw,15px);
+  margin-top:18px;
+}
+
+.stamp {
+  position:absolute;
+  top:10%;
+  right:9%;
+  font-size:27px;
+  border:2px dashed #a65b6a;
+  padding:8px;
+}
+
+.postcard-bottom {
+  position:absolute;
+  bottom:9%;
+  font-family:'Caveat',cursive;
+  font-size:21px;
+}
+
+.hint {
+  margin-top:30px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#e7b9b7;
+}
+
+/* MENU */
+
+.header {
+  margin-bottom:45px;
+}
+
+.header small {
+  font-size:10px;
+  letter-spacing:4px;
+  color:#e9b4ad;
+}
+
+.header h1 {
+  font-family:'Caveat',cursive;
+  font-size:clamp(38px,6vw,65px);
+  font-weight:600;
+  color:#f6c5bc;
+  margin:12px 0;
+}
+
+.header p {
+  font-size:12px;
+  color:#d9b2b0;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  width:min(100%,850px);
+}
+
+.menu-card {
+  min-height:210px;
+  background:linear-gradient(145deg,#792c43aa,#3d1028dd);
+  border:1px solid #a65b70;
+  border-radius:16px;
+  padding:22px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  position:relative;
+  transition:.35s;
+  box-shadow:0 12px 35px #0003;
+}
+
+.menu-card:hover {
+  transform:translateY(-9px);
+  background:linear-gradient(145deg,#913b53,#581a34);
+  border-color:#f4c0bb;
+}
+
+.ribbon {
+  position:absolute;
+  top:-18px;
+  font-size:29px;
+}
+
+.icon {
+  font-size:50px;
+  margin-bottom:15px;
+}
+
+.menu-card h2 {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-weight:500;
+  color:#ffe1d9;
+}
+
+.menu-card p {
+  font-size:10px;
+  color:#e5b9b8;
+  margin-top:9px;
+}
+
+.arrow {
+  margin-top:16px;
+  color:#f1c1b9;
+}
+
+/* MESSAGE */
+
+.message-layout {
+  width:min(96%,950px);
+  min-height:420px;
+  background:#f1dfd0;
+  color:#713b49;
+  border:9px solid #d6b49f;
+  outline:1px dashed #a97973;
+  outline-offset:-16px;
+  box-shadow:0 20px 50px #0005;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:20px;
+  padding:35px;
+  position:relative;
+  text-align:left;
+}
+
+.letter {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:10px;
+}
+
+.letter h2 {
+  font-family:'Caveat',cursive;
+  font-size:clamp(35px,5vw,53px);
+  color:#a24760;
+  margin-bottom:12px;
+}
+
+.letter p {
+  font-size:12px;
+  line-height:2;
+  color:#724552;
+}
+
+.signature {
+  font-family:'Caveat',cursive;
+  font-size:27px;
+  color:#a24760;
+  margin-top:15px;
+}
+
+.photos {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.polaroid {
+  background:#fffaf4;
+  padding:9px 9px 22px;
+  width:44%;
+  min-width:125px;
+  box-shadow:0 7px 18px #56333b33;
+  transform:rotate(-5deg);
+  transition:.3s;
+}
+
+.polaroid:nth-child(2) {
+  transform:rotate(5deg);
+}
+
+.polaroid:hover {
+  transform:rotate(0deg) scale(1.05);
+}
+
+.polaroid img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  background:#e6c8ba;
+}
+
+.polaroid span {
+  display:block;
+  font-family:'Caveat',cursive;
+  font-size:20px;
+  text-align:center;
+  color:#a24760;
+  margin-top:7px;
+}
+
+/* OUR MEMORIES - ASYMMETRICAL SCRAPBOOK */
+
+.memory-stage {
+  position:relative;
+  width:min(95%,800px);
+  height:480px;
+  margin-top:20px;
+  background:
+    radial-gradient(ellipse at center,#87344933,transparent 70%);
+}
+
+.memory-photo {
+  position:absolute;
+  width:190px;
+  padding:9px 9px 27px;
+  background:#f6e6d8;
+  box-shadow:0 12px 25px #0006;
+  transition:.4s;
+}
+
+.memory-photo img {
+  display:block;
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  background:#e6c8ba;
+}
+
+.memory-photo span {
+  display:block;
+  font-family:'Caveat',cursive;
+  font-size:21px;
+  color:#8a4052;
+  margin-top:7px;
+}
+
+/* POSITION EACH PHOTO */
+
+.photo-one {
+  top:5px;
+  left:8%;
+  transform:rotate(-9deg);
+}
+
+.photo-two {
+  top:110px;
+  right:7%;
+  transform:rotate(8deg);
+}
+
+.photo-three {
+  bottom:0;
+  left:27%;
+  transform:rotate(-5deg);
+}
+
+.memory-photo:hover {
+  transform:rotate(0deg) scale(1.08);
+  z-index:5;
+}
+
+/* FLOATING DECORATIONS */
+
+.memory-sticker {
+  position:absolute;
+  font-size:35px;
+  animation:float 3s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.sticker-one {
+  top:12%;
+  right:36%;
+}
+
+.sticker-two {
+  bottom:10%;
+  right:5%;
+  animation-delay:.5s;
+}
+
+.sticker-three {
+  top:56%;
+  left:5%;
+  animation-delay:1s;
+}
+
+.sticker-four {
+  top:4%;
+  left:48%;
+  font-size:23px;
+}
+
+@keyframes float {
+  50% {transform:translateY(-10px) rotate(8deg);}
+}
+
+/* MUSIC */
+
+.music-box {
+  background:#f1dfd0;
+  color:#75384b;
+  padding:35px;
+  width:min(90%,450px);
+  margin-top:25px;
+  border:7px solid #d6b49f;
+}
+
+.music-box h2 {
+  font-family:'Caveat',cursive;
+  font-size:35px;
+}
+
+audio {
+  width:100%;
+  margin-top:20px;
+}
+
+/* BUTTON */
+
+.back {
+  border:1px solid #e5aab0;
+  background:transparent;
+  color:#f9dcd8;
+  border-radius:30px;
+  padding:12px 25px;
+  margin-top:30px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.back:hover {background:#792d46;}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+  .menu {gap:9px;}
+
+  .menu-card {
+    min-height:145px;
+    padding:10px 5px;
+  }
+
+  .icon {font-size:32px;margin-bottom:9px;}
+
+  .menu-card h2 {font-size:12px;}
+
+  .menu-card p {font-size:8px;}
+
+  .ribbon {font-size:22px;}
+
+  .message-layout {
+    grid-template-columns:1fr;
+    padding:27px 20px;
+  }
+
+  .photos {margin-top:15px;}
+
+  .polaroid {width:42%;}
+
+  .memory-stage {
+    width:100%;
+    height:430px;
+  }
+
+  .memory-photo {
+    width:145px;
+    padding:7px 7px 20px;
+  }
+
+  .memory-photo img {height:115px;}
+
+  .memory-photo span {font-size:17px;}
+
+  .photo-one {
+    top:15px;
+    left:2%;
+  }
+
+  .photo-two {
+    top:135px;
+    right:1%;
+  }
+
+  .photo-three {
+    bottom:5px;
+    left:13%;
+  }
+
+  .memory-sticker {font-size:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. POSTCARD -->
+
+<section class="page active" id="home">
+
+  <div class="postcard" onclick="showPage('menu')">
+
+    <div class="stamp">♥</div>
+
+    <h1>A Special Message</h1>
+    <h1>For You ♡</h1>
+
+    <p> Thank's for us, and Happy Anniversary 🤍.</p>
+
+    <div class="postcard-bottom">
+      To: Bebe Bella ♡
+    </div>
+
+  </div>
+
+  <p class="hint">✦ CLICK THE POSTCARD TO OPEN ✦</p>
+
+</section>
+
+<!-- 2. MAIN MENU -->
+
+<section class="page" id="menu">
+
+  <div class="header">
+    <small>♡ OUR ANNIVERSARY ♡</small>
+    <h1>Welcome to Our Little World ♡</h1>
+    <p>Choose what you want to explore...</p>
+  </div>
+
+  <div class="menu">
+
+    <div class="menu-card" onclick="showPage('message')">
+      <div class="ribbon">🎀</div>
+      <div class="icon">💌</div>
+      <h2>Our Messages</h2>
+      <p>A letter from my heart.</p>
+      <div class="arrow">→</div>
+    </div>
+
+    <div class="menu-card" onclick="showPage('memories')">
+      <div class="ribbon">🎀</div>
+      <div class="icon">📸</div>
+      <h2>Our Memories</h2>
+      <p>Little moments, forever.</p>
+      <div class="arrow">→</div>
+    </div>
+
+    <div class="menu-card" onclick="showPage('music')">
+      <div class="ribbon">🎀</div>
+      <div class="icon">🎵</div>
+      <h2>Our Music</h2>
+      <p>Songs that remind me of you.</p>
+      <div class="arrow">→</div>
+    </div>
+
+  </div>
+
+  <button class="back" onclick="showPage('home')">
+    ← Back to Postcard
+  </button>
+
+</section>
+
+<!-- 3. MESSAGE -->
+
+<section class="page" id="message">
+
+  <div class="message-layout">
+
+    <div class="letter">
+
+      <h2>Dear, My Tersayang  ♡</h2>
+
+      <p>
+        Hiii, SAYANGGGGGGGGGG! 🤍✨
+
+        <br><br>
+         Sayang, ga kerasa yaa udah 1 tahun
+         hahaha, ga nyangka aku juga sama, 
+         udah banyak kenangan yang telah kita ukir bersama.
+         Lucu juga yaa kalo dipikir-pikir waktu kita bareng-bareng.
+        <br><br>
+        Makasih banyak yaa bebe untuk semua tawa candanya,
+        obrolan gajelas kita tiap malem, kerinduannya,
+        dan setiap momen yang berjalan, apalagi yang pas meet, hahaha. 
+        Walau ada badai datang kita harus kuat yaa bee yaa nerjangnya bareng-bareng.
+        Mungkin dari banyaknya rasa sedih, marah, dan seneng, aku lebih banyak 
+        rasa syukur ketika aku sadar mempunyai kamu itu berharga banget.
+        <br><br>
+        Bebe kuat terus yaa kita, kita lewati terus berdua,
+        semoga dengan adanya bebe dikehidupan aku 
+        dan aku dikehidupan bebe kita dapat menjadi 
+        seseorang yang lebih baik, Thank You for coming to my life sayang🫶
+      </p>
+
+      <div class="signature">
+        Dengan segala rasa yang kupunya, I Love U More Bebe. ♡
+      </div>
+
+    </div>
+
+    <div class="photos">
+
+      <div class="polaroid">
+        <img src="foto4.jpg" alt="Our memory">
+        <span>Didip 🐼</span>
+      </div>
+
+      <div class="polaroid">
+        <img src="foto5.jpg" alt="Our memory">
+        <span>Bella 🦢</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <button class="back" onclick="showPage('menu')">
+    ← Back to Our World
+  </button>
+
+</section>
+
+<!-- 4. MEMORIES -->
+
+<section class="page" id="memories">
+
+  <h1 style="
+    font-family:'Caveat';
+    font-size:55px;
+    color:#f6c5bc;">
+    Our Memories ♡
+  </h1>
+
+  <p style="color:#e3b5b2;margin-top:5px">
+    Little moments, forever memories.
+  </p>
+
+  <div class="memory-stag">
+
+    <div class="memory-photo photo-one">
+      <img src="foto1.jpg" alt="Memory one">
+      <span>our little moment ♡</span>
+    </div>
+
+    <div class="memory-photo photo-two">
+      <img src="foto2.jpg" alt="Memory two">
+      <span>favorite memories ✿</span>
+    </div>
+
+    <div class="memory-photo photo-three">
+      <img src="foto3.jpg" alt="Memory three">
+      <span>always remember 💗</span>
+    </div>
+
+    <div class="memory-sticker sticker-one">🎀</div>
+    <div class="memory-sticker sticker-two">💗</div>
+    <div class="memory-sticker sticker-three">✿</div>
+    <div class="memory-sticker sticker-four">✨</div>
+
+  </div>
+
+  <p style="
+    font-family:'Caveat';
+    font-size:25px;
+    color:#f2c0b8;
+    margin-top:10px;">
+    Every picture holds a little piece of us.
+  </p>
+
+  <button class="back" onclick="showPage('menu')">
+    ← Back to Our World
+  </button>
+
+</section>
+
+<!-- 5. MUSIC -->
+
+<section class="page" id="music">
+
+  <h1 style="font-family:'Caveat';font-size:50px">
+    Our Little Playlist ♡
+  </h1>
+
+  <div class="music-box">
+
+    <div style="font-size:60px">🎧</div>
+
+    <h2>Our Special Song</h2>
+
+    <p>A melody that reminds me of you.</p>
+
+    <audio controls>
+      <source src="Aud3.mp3" type="audio/mpeg">
+    </audio>
+
+  </div>
+
+  <button class="back" onclick="showPage('menu')">
+    ← Back
+  </button>
+
+</section>
+
+<script>
+
+function showPage(id) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
